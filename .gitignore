@@ -1,0 +1,8 @@
+build/
+build-*/
+target/
+.DS_Store
+__pycache__/
+*-backups/
+fp-info-cache
+*.kicad_prl
