@@ -41,7 +41,7 @@ Every figure, with where it comes from: the [datasheet](docs/datasheet/ProbeCraf
 |---|---|
 | Plan ([docs/plan.md](docs/plan.md)) | Written: what the firmware is to do, in which order, and what is still open. |
 | Schematic and board, revision A | Complete and routed: 108 × 52 mm, six layers. KiCad's electrical check finds no errors; its board check leaves three remarks about the areas round the Pico's antenna, told in the datasheet. No second person has reviewed them yet. The design files are not in this repository: they are to be published when a board has been built and tested. |
-| Datasheet ([PDF](docs/datasheet/ProbeCraft-rev-A-datasheet.pdf)) | Issue 0.1, preliminary: design values only, each marked with where it comes from. |
+| Datasheet ([PDF](docs/datasheet/ProbeCraft-rev-A-datasheet.pdf)) | Issue 0.2, preliminary: design values only, each marked with where it comes from, and what the firmware has done so far. |
 | Firmware ([fw/](fw/README.md)) | Version 0.1.0. SWD, OpenOCD with GDB, probe-rs and the UART bridge tried on a bare Pico 2 W. JTAG tested only against a simulated target. The board's supply, meter and shifters: written from the schematic, not tested. |
 | Host tools | Not started. Debugging needs none of our own: OpenOCD and probe-rs speak CMSIS-DAP. The supply and the meter are lines on a serial port. |
 | AI skill ([skill/probecraft/SKILL.md](skill/probecraft/SKILL.md)) | A first page: what is here, what is not, the connectors, the Pico's pins and the rules. |
