@@ -1,6 +1,7 @@
 # ProbeCraft: the plan
 
-Nothing below has been built. The order may change once the first board is on the bench.
+No board has been built. The order may change once the first one is on the bench. What the firmware does already:
+[fw/README.md](../fw/README.md).
 
 ## 1. The first board, before any target
 
@@ -20,6 +21,9 @@ On [craftcore](https://github.com/hardcraft-ai/craftcore), the common base of th
 3. **The UART** as a USB serial port beside the debug port, with RTS and CTS.
 4. **Supply and meter** as line commands: on, off, discharge, current now, and a record of the current over a start.
 5. **SWO**, received by the Pico and passed to the host.
+
+   Steps 1 to 5 are written (0.1.0). Only the debug port over SWD, the UART bridge and the watchdog have run on hardware.
+
 6. Later: the same over Wi-Fi and Bluetooth LE. How fast that can be is to be measured.
 
 ## 3. Tests

@@ -8,9 +8,9 @@ description: Work on ProbeCraft, an open debug probe on a Raspberry Pi Pico 2 W 
 A debug probe for microcontroller boards: SWD and JTAG with SWO, a UART with flow control, and a supply for the target
 with a current meter, on one USB cable.
 
-**Status: board revision A is designed, not built, and there is no firmware.** Read the table in
-[README.md](../../README.md#what-exists) before you promise the user anything. Do not describe a missing part as
-working, and do not give the user commands to type at a probe that does not exist.
+**Status: board revision A is designed, not built. Firmware 0.1.0 runs on a bare Pico 2 W; its board part is not tested.** Read the table in
+[README.md](../../README.md#what-exists) before you promise the user anything. Do not describe a missing or
+untested part as working. Building, wiring a bare Pico, the commands and what was tested: [fw/README.md](../../fw/README.md).
 
 ## Rules
 
@@ -62,5 +62,10 @@ On the I²C bus: a TCA9534 port expander (0x20: lights, button, discharge, suppl
 ADS1115 converter and the OLED. The expander starts with every pin an input. Keep the supply, the outputs and the reset
 on the Pico's own pins: pull-down resistors hold them off while the Pico is in reset, and a watchdog has to reset a
 firmware that hangs.
+
+**While "outputs on" (GPIO 8) is low, the shifters drive GPIO 0, 3, 4, 7 and 12**, and while the SWDIO direction (GPIO 6) is low,
+GPIO 5. Turn the shifter first, then make the pin an output; in the other order on the way back. `fw/src/lines.c` does it.
+
+After a change run `sh fw/test/run.sh` (a simulated target, seconds) and, with a probe and a target, `fw/test/hil.py`.
 
 The order of work: [docs/plan.md](../../docs/plan.md).
