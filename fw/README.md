@@ -70,10 +70,11 @@ On 25 December 2026, version 0.1.0:
 | CMSIS-DAP commands for SWD and JTAG, with WAIT, parity errors, oversized counts, and both ends never driving SWDIO at once | On a computer against a simulated target: `sh test/run.sh` |
 | SWD to 16 MHz (the rate asked, not measured on the wire), RAM write and read back, 100 connections in a row, the UART to 3 Mbaud looped inside the chip while the debugger reads flash, the watchdog | Pico 2 W, `pico` wiring, against an STM32WLE5: `python3 test/hil.py --help` |
 | OpenOCD 0.12 with GDB (stop, registers, memory, step); probe-rs 0.32 (memory read) | The same |
+| Flash programming: 256 kB erased, written and verified, once with OpenOCD (11.4 s without the verification) and once with probe-rs (10 s with it); the target's program ran afterwards | The same, 8 MHz asked |
 
 Flash of the same target read at 146 to 163 kB/s, RAM written at 111 to 186 kB/s.
 
-**Not tested:** JTAG on a real target, SWO, the UART through its pins, flash programming with this version, Windows and Linux,
+**Not tested:** JTAG on a real target, SWO, the UART through its pins, flash programming of other targets, Windows and Linux,
 and everything only the board has: shifters, supply, meter, record, BOOT0, lights, flow control.
 
 **Not there yet:** RTCK, SWO in Manchester form or as a stream, the OLED, Wi-Fi, Bluetooth, updates without the USB bootloader.
